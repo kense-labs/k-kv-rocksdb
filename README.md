@@ -1,6 +1,6 @@
 # k-kv-rocksdb
 
-K0624 · 写优化存储适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0624 · 写优化存储适配 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RocksDB 原子 WriteBatch 引擎，预校验整批 Put/Delete 键合法性与容量上限，失败批次绝不部分可见。
 
@@ -11,7 +11,7 @@ RocksDB 原子 WriteBatch 引擎，预校验整批 Put/Delete 键合法性与容
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import kv_rocksdb;`：
 
 ```sh
-k add kense-labs/k-kv-rocksdb --version "^0.1.0"
+k add kense-labs/k-kv-rocksdb --version "^0.1.1"
 k lock
 k audit
 ```

@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `1890c4df874bee9fad4e4cf0806f24f774ec9b82`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `dc1ece17a2b790af075c1d0239caa3ff63242ebf`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RocksDB 原子 WriteBatch 引擎，预校验整批 Put/Delete 键合法性与容量上限，失败批次绝不部分可见。
 - [独立判据及枚举](model.k) 生成 54 个观察值，期望为真的有 20 个，为假的有 34 个。
 - 输入边界为批次大小 0..4、合法/非法键组合与已有键状态共 48 组原子提交。
-- 契约文件 SHA-256 为 `9a28ada423d6e0129d2b75cee0cf1873daf80583bb8c932ec7357b6b43f054e5`。
+- 契约文件 SHA-256 为 `a785b2a5f43132b0ba5bc05b7aa35cbe7e1daa43ad70b019ba5ccb9d545e5b3a`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if !core::valid_op(ops[i], keys[i]) {` 改为 `        if core::valid_op(ops[i], keys[i]) {` 后，第 18 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if !kv_rocksdb_core::valid_op(ops[i], keys[i]) {` 改为 `        if kv_rocksdb_core::valid_op(ops[i], keys[i]) {` 后，第 18 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
