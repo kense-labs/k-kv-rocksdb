@@ -1,4 +1,4 @@
-namespace core;
+namespace kv_rocksdb_core;
 
 import std;
 

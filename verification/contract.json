@@ -2,7 +2,7 @@
   "scope": "RocksDB 原子 WriteBatch 引擎，预校验整批 Put/Delete 键合法性与容量上限，失败批次绝不部分可见。",
   "domain": "批次大小 0..4、合法/非法键组合与已有键状态共 48 组原子提交。",
   "mutant": [
-    "        if !core::valid_op(ops[i], keys[i]) {",
-    "        if core::valid_op(ops[i], keys[i]) {"
+    "        if !kv_rocksdb_core::valid_op(ops[i], keys[i]) {",
+    "        if kv_rocksdb_core::valid_op(ops[i], keys[i]) {"
   ]
 }

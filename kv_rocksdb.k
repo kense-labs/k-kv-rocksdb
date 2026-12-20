@@ -1,7 +1,7 @@
 namespace kv_rocksdb;
 
 import std;
-import .internal.core;
+import .internal.kv_rocksdb_core;
 
 struct MemTable {
     seq:     i64      = 0,
@@ -27,7 +27,7 @@ fn write_batch(mt: MemTable&, ops: const i64[:], keys: const i64[:], vals: const
         return BatchStatus { ok: false, rc: 1, seq: mt.seq, applied: 0 };
     }
     for i in 0..count {
-        if !core::valid_op(ops[i], keys[i]) {
+        if !kv_rocksdb_core::valid_op(ops[i], keys[i]) {
             return BatchStatus { ok: false, rc: 2, seq: mt.seq, applied: 0 };
         }
     }
