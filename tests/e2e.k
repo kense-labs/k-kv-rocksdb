@@ -18,5 +18,13 @@ fn main() {
     var mt2 = kv_rocksdb::MemTable { .. };
     let r3 = kv_rocksdb::write_batch(mt2, ops[..], keys[..], vals[..], 1);
     assert(r3.ok && mt2.seq == 1 && mt.seq == 2);
+    // edge coverage
+    let e_cnt = kv_rocksdb::write_batch(mt, ops[..], keys[..], vals[..], 0);
+    assert(!e_cnt.ok && e_cnt.rc == 1 && kv_rocksdb::rocksdb_diagnostic(e_cnt.rc) == "empty or oversized write batch");
+    let del_ops:  i64[1] = [2];
+    let del_keys: i64[1] = [1];
+    let del_vals: i64[1] = [0];
+    let r_del = kv_rocksdb::write_batch(mt, del_ops[..], del_keys[..], del_vals[..], 1);
+    assert(r_del.ok && !mt.present[1] && mt.vals[1] == 0);
     print("E2E OK");
 }
