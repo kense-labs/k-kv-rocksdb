@@ -34,11 +34,11 @@ fn write_batch(mt: MemTable&, ops: const i64[:], keys: const i64[:], vals: const
     for i in 0..count {
         let k = keys[i];
         if ops[i] == 1 {
-            mt.present[k] = true;
-            mt.vals[k] = vals[i];
+            mt.present[(k) & 15] = true;
+            mt.vals[(k) & 15] = vals[(i) & 15];
         } else {
-            mt.present[k] = false;
-            mt.vals[k] = 0;
+            mt.present[(k) & 15] = false;
+            mt.vals[(k) & 15] = 0;
         }
         mt.seq += 1;
     }
